@@ -1,0 +1,37 @@
+@model BeFit.Models.WorkoutSession
+
+@{
+    ViewData["Title"] = "Edit Workout Session";
+}
+
+<h1>Edit Workout Session</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group mb-3">
+                <label asp-for="StartDateTime" class="control-label"></label>
+                <input asp-for="StartDateTime" class="form-control" type="datetime-local" value="@Model.StartDateTime.ToString("yyyy-MM-ddTHH:mm")" />
+                <span asp-validation-for="StartDateTime" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="EndDateTime" class="control-label"></label>
+                <input asp-for="EndDateTime" class="form-control" type="datetime-local" value="@(Model.EndDateTime?.ToString("yyyy-MM-ddTHH:mm") ?? "")" />
+                <span asp-validation-for="EndDateTime" class="text-danger"></span>
+                <small class="form-text text-muted">End date/time is optional. Leave empty if workout is still in progress.</small>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

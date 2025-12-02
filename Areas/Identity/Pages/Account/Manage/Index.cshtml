@@ -1,0 +1,17 @@
+@page
+@model BeFit.Areas.Identity.Pages.Account.Manage.IndexModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<h4>@ViewData["Title"]</h4>
+<partial name="_StatusMessage" model="Model.StatusMessage" />
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Username</label>
+            <input class="form-control" value="@Model.Username" disabled />
+        </div>
+    </div>
+</div>
+

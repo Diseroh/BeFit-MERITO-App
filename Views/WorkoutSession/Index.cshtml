@@ -1,0 +1,65 @@
+@model IEnumerable<BeFit.Models.WorkoutSession>
+
+@{
+    ViewData["Title"] = "My Workout Sessions";
+}
+
+<h1>My Workout Sessions</h1>
+
+<p>
+    @if (User.IsInRole("Administrator"))
+    {
+        <a asp-action="Create" class="btn btn-primary">Create New</a>
+    }
+    else
+    {
+        <span class="text-muted">Only administrators can create workout sessions.</span>
+    }
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.StartDateTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EndDateTime)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Duration)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.StartDateTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EndDateTime)
+            </td>
+            <td>
+                @if (item.Duration.HasValue)
+                {
+                    @item.Duration.Value.ToString(@"hh\:mm\:ss")
+                }
+                else
+                {
+                    <span class="text-muted">In Progress</span>
+                }
+            </td>
+            <td>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+

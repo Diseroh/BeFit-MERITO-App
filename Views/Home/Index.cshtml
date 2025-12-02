@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to BeFit</h1>
+    <p>Your personal workout tracking application.</p>
+    
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    
+    @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Administrator"))
+    {
+        <div class="mt-4">
+            <form asp-action="LoginAsAdmin" asp-controller="Home" method="post">
+                <button type="submit" class="btn btn-warning btn-lg">
+                    🔑 Login as Admin (Test Mode)
+                </button>
+            </form>
+            <p class="text-muted mt-2"><small>Click to enable administrator privileges for testing</small></p>
+        </div>
+    }
+    else if (User.Identity?.IsAuthenticated == true && User.IsInRole("Administrator"))
+    {
+        <div class="mt-4">
+            <div class="alert alert-info">
+                <strong>✓ You are logged in as Administrator</strong>
+                <p class="mb-0">You can now create, edit, and delete exercises.</p>
+            </div>
+        </div>
+    }
+</div>
+

@@ -1,0 +1,74 @@
+@model BeFit.Models.WorkoutSession
+
+@{
+    ViewData["Title"] = "Workout Session Details";
+}
+
+<h1>Workout Session Details</h1>
+
+<div>
+    <h4>Workout Session</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.StartDateTime)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.StartDateTime)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.EndDateTime)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.EndDateTime)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Duration)
+        </dt>
+        <dd class = "col-sm-10">
+            @if (Model.Duration.HasValue)
+            {
+                @Model.Duration.Value.ToString(@"hh\:mm\:ss")
+            }
+            else
+            {
+                <span class="text-muted">In Progress</span>
+            }
+        </dd>
+    </dl>
+</div>
+
+@if (Model.WorkoutSessionDetails != null && Model.WorkoutSessionDetails.Any())
+{
+    <h4>Workout Details</h4>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Exercise</th>
+                <th>Weight (kg)</th>
+                <th>Sets</th>
+                <th>Repetitions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var detail in Model.WorkoutSessionDetails)
+            {
+                <tr>
+                    <td>@detail.Exercise?.Name</td>
+                    <td>@detail.Weight</td>
+                    <td>@detail.NumberOfSets</td>
+                    <td>@detail.Repetitions</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+    }
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
+
